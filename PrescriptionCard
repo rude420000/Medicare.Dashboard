@@ -1,0 +1,38 @@
+// src/components/PrescriptionCard.jsx
+import "../App.css";
+
+export default function PrescriptionCard({ prescription }) {
+  if (!prescription) return null;
+
+  const meds = Array.isArray(prescription.medicines)
+    ? prescription.medicines.join(", ")
+    : prescription.medicines || "";
+
+  return (
+    <div className="card prescription-card">
+      <div className="card-header">
+        <h3>{prescription.title || "Prescription"}</h3>
+        {prescription.date && (
+          <span className="tag">{prescription.date}</span>
+        )}
+      </div>
+      <div className="card-body">
+        {meds && (
+          <p>
+            <strong>Medicines:</strong> {meds}
+          </p>
+        )}
+        {prescription.instructions && (
+          <p className="text-muted">
+            <strong>Instructions:</strong> {prescription.instructions}
+          </p>
+        )}
+        {prescription.doctorName && (
+          <p className="text-muted">
+            <strong>Doctor:</strong> {prescription.doctorName}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
