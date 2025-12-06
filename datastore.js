@@ -1,5 +1,3 @@
-// src/services/dataStore.js
-
 // ---- Keys for localStorage ----
 const PATIENTS_KEY = "meditracker.patients";
 const TASKS_KEY = "meditracker.tasks";
@@ -21,10 +19,7 @@ const INITIAL_PATIENTS = [
     ],
     lastObservation:
       "BP slightly high, advised to avoid heavy exertion, ECG ordered if pain persists.",
-    dailyMeds: [
-      "Atorvastatin 10mg – once daily",
-      "Aspirin 75mg – once daily",
-    ],
+    dailyMeds: ["Atorvastatin 10mg – once daily", "Aspirin 75mg – once daily"],
     occasionalMeds: ["Nitroglycerin 0.4mg – as needed for chest pain"],
     priority: true,
     completed: false,
@@ -111,10 +106,7 @@ export function createTask(task) {
 
 export function updateTaskStatus(taskId, status) {
   const tasks = loadTasks();
-  const updated = tasks.map((t) =>
-    t.id === taskId ? { ...t, status } : t
-  );
+  const updated = tasks.map((t) => (t.id === taskId ? { ...t, status } : t));
   saveTasks(updated);
   return updated;
 }
-
