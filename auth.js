@@ -1,5 +1,3 @@
-// src/services/auth.js
-
 const USER_KEY = "meditracker.currentUser";
 
 export function getCurrentUser() {
@@ -21,5 +19,3 @@ export function loginUser({ name, role }) {
 export function logoutUser() {
   localStorage.removeItem(USER_KEY);
 }
-
-
