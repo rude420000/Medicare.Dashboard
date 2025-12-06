@@ -1,4 +1,3 @@
-// src/Pages/LoginPage.jsx
 import { useState } from "react";
 import { auth } from "../firebase";
 import {
@@ -37,25 +36,18 @@ export default function LoginPage() {
       let cred;
 
       if (mode === "login") {
-        // LOGIN EXISTING USER
         cred = await signInWithEmailAndPassword(auth, email, password);
         console.log("[LOGIN] signIn ok", cred.user.uid);
-
-        // for login, try to read role from existing user doc inside ensureUserProfile
         await ensureUserProfile(cred.user, role, { name });
       } else {
-        // SIGNUP NEW USER
         cred = await createUserWithEmailAndPassword(auth, email, password);
         console.log("[LOGIN] signup ok", cred.user.uid);
-
         await ensureUserProfile(cred.user, role, { name });
       }
 
-      // Store role so App.jsx can route correctly
       localStorage.setItem("meditracker_role", role);
       console.log("[LOGIN] saved role in localStorage", role);
-
-      // DO NOT navigate here; App.jsx will redirect based on auth state
+      // App routing is handled by auth state; no navigate here.
     } catch (err) {
       console.error("[LOGIN] Auth error:", err);
 
@@ -92,7 +84,8 @@ export default function LoginPage() {
         flexDirection: "column",
         gap: 16,
         padding: "2rem",
-        fontFamily: "Raleway, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+        fontFamily:
+          "Raleway, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
         overflow: "hidden",
       }}
     >
@@ -103,17 +96,27 @@ export default function LoginPage() {
           gap: 10,
           padding: "8px 14px",
           borderRadius: 14,
-          background: "linear-gradient(135deg, rgba(231,233,251,0.35), rgba(90,95,122,0.25))",
+          background:
+            "linear-gradient(135deg, rgba(231,233,251,0.35), rgba(90,95,122,0.25))",
           border: "1px solid rgba(137,141,165,0.35)",
           boxShadow: "0 12px 30px rgba(90,95,122,0.25)",
         }}
         className="fade-in"
       >
-        <span style={{ fontWeight: 700, fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+        <span
+          style={{
+            fontWeight: 700,
+            fontSize: 14,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+          }}
+        >
           MediTracker
         </span>
         <span style={{ fontWeight: 700 }}>Secure access</span>
-        <span style={{ color: "#cbd5e1", fontSize: 13 }}>Doctors · Patients · AI</span>
+        <span style={{ color: "#cbd5e1", fontSize: 13 }}>
+          Doctors / Patients / AI
+        </span>
       </div>
       <div
         style={{
@@ -327,9 +330,7 @@ export default function LoginPage() {
               fontSize: 14,
               background: loading ? "#6b7280" : "#f97316",
               color: "#111827",
-              boxShadow: loading
-                ? "none"
-                : "0 10px 25px rgba(248,113,113,0.45)",
+              boxShadow: loading ? "none" : "0 10px 25px rgba(248,113,113,0.45)",
               transition: "all 0.15s ease",
             }}
           >
