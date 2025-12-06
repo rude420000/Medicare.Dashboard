@@ -1,4 +1,7 @@
 .env
+.env.local
 serviceAccountKey.json
+node_modules/
+dist/
 .firebase/
-functions/.env
+.vercel/
