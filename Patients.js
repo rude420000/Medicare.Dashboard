@@ -1,4 +1,3 @@
-// src/services/Patients.js
 import { db } from "../firebase";
 import {
   doc,
