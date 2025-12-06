@@ -1,28 +1,31 @@
 // src/firebase.js
-import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-
-// ⬇ PASTE YOUR REAL CONFIG FROM FIREBASE CONSOLE HERE
-// Firebase Console → Project settings → General → "Your apps" → SDK setup & config (Config)
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
+// import { getAnalytics, isSupported } from 'firebase/analytics'; // enable if you use analytics
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAKbNNoYXtziO11QkiNZDGdoiX47BZ_1hQ",
-  authDomain: "meditracker-2208.firebaseapp.com",
-  projectId: "meditracker-2208",
-  storageBucket: "meditracker-2208.firebasestorage.app",
-  messagingSenderId: "79261082944",
-  appId: "1:79261082944:web:0dd6ea18e41d6f99d006a5"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID, // optional
 };
-// --- DO NOT TOUCH BELOW THIS LINE ---
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-
-// Auth instance
 const auth = getAuth(app);
-
-// Firestore instance
 const db = getFirestore(app);
+const storage = getStorage(app);
 
-export { app, auth, db };
+// Optional analytics (uncomment if needed)
+// let analytics;
+// if (firebaseConfig.measurementId) {
+//   isSupported().then((supported) => {
+//     if (supported) analytics = getAnalytics(app);
+//   });
+// }
+
+export { app, auth, db, storage /*, analytics */ };
